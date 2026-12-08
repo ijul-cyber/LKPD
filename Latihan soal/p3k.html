@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function dapatkansaldo() {
+            return 1000000;
+        try {
+            alert (" sisa saldo rekening anda Rp." + dapatkansaldo());
+        } catch (err) {
+            alert ("ada yang salah! \n" + err.name  + " " + err.message);
+        } finally {
+            alert( "Terimakasih telah menjadi nasabah bank kami")
+        }
+    }
+
+
+    // ver2
+    let usia = prompt("Masukkan usia anda", "");
+try {
+	if(parseInt(usia) > 100 || parseInt(usia) < 0) {
+    	throw "Error1";
+    }else if(usia == "") {
+    	throw "Error2";
+    }else if(!parseInt(usia)) {
+    	throw "Error3";
+    }
+}catch(err) {
+	if(err == "Error1") {
+    	alert("Error! nilai input usia di luar rentang");
+    }
+    if(err == "Error2") {
+    	alert("Error! anda tidak mengisi input usia");
+    }
+    if(err == "Error3") {
+    	alert("Error! nilai bukan angka");
+    }
+}
+if(usia > 0 && usia < 10) {
+	alert("Tiket yang harus dibayar Rp. 25.000");
+}else if(usia >= 10 && usia < 40) {
+	alert("Tiket yang harus dibayar Rp. 45.000");
+}
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//soal  1 gaji karyawan
+
+   
+        function cair () { 
+        
+        try {
+        let nama = prompt ("masukan nama") //input
+        let gajipokok = Number(prompt ("masukan gaji pokok")) //input
+        let tunjangan = gajipokok * 0.2 //proses
+        let pajak = gajipokok * 0.15 //proses
+        let gajibersih = (gajipokok - pajak) + tunjangan //proses
+
+        alert ("==========gaji karyawan==========" + "\n" +  
+            "nama karyawan : " + nama + "\n" +
+            "gaji pokok karyawan : " + gajipokok + "\n" +
+            "tunjangan karyawan : " + tunjangan + "\n" + 
+            "pajak karyawan : " + pajak + "\n" +
+            "gaji bersih  karyawan : " + gajibersih + "\n"
+            )
+
+        } catch (err){
+            alert ("ada yang salah!")
+        } finally {
+            alert( "Terimakasih telah menjadi nasabah bank kami")
+        }
+            
+        } cair ()
+
+
+
+// soal 1 gaji karyawan
+function cair() {
+    try {
+        let nama = prompt("Masukkan nama"); // input
+        let gajipokok = Number(prompt("Masukkan gaji pokok")); // input
+
+        // validasi input
+        if (!nama) {
+            throw new Error("Nama karyawan tidak boleh kosong!");
+        }
+
+        if (isNaN(gajipokok) || gajipokok <= 0) {
+            throw new Error("Gaji pokok harus berupa angka lebih dari 0!");
+        }
+
+        // proses perhitungan
+        let tunjangan = gajipokok * 0.2;
+        let pajak = gajipokok * 0.15;
+        let gajibersih = (gajipokok - pajak) + tunjangan;
+
+        // output
+        alert(
+            "========== GAJI KARYAWAN ==========" + "\n" +
+            "Nama karyawan : " + nama + "\n" +
+            "Gaji pokok karyawan : " + gajipokok + "\n" +
+            "Tunjangan karyawan : " + tunjangan + "\n" +
+            "Pajak karyawan : " + pajak + "\n" +
+            "Gaji bersih karyawan : " + gajibersih
+        );
+
+    } catch (error) {
+        alert("TERJADI ERROR!\n" + error.message);
+    }
+}
+
+cair();
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    </script>
+</body>
+</html>

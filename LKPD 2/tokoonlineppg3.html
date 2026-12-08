@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Online</title>
+</head>
+<body>
+    <script>
+        function shopee() {
+            let inputMember = prompt("Masukkan jenis member (GOLD / SILVER / REGULER):");
+            if (inputMember === null) return;
+            let member = inputMember.trim().toUpperCase();
+
+            let inputBelanja = prompt("Masukkan total belanja:");
+            if (inputBelanja === null) return;
+            let totalbelanja = Number(inputBelanja);
+
+            if (isNaN(totalbelanja) || totalbelanja < 0) {
+                alert("Total belanja harus berupa angka yang valid!");
+                return;
+            }
+
+            let inputMetode = prompt("Masukkan metode pembayaran (E-Wallet / Transfer / Kredit):");
+            if (inputMetode === null) return;
+            let metodepembayaran = inputMetode.trim().toUpperCase();
+
+            let diskon = 0;
+            let admin = 0;
+
+            // Menentukan diskon berdasarkan jenis member dan total belanja
+            if (member === "GOLD") {
+                if (totalbelanja >= 300000) {
+                    diskon = 0.2;
+                } else {
+                    diskon = 0.15;
+                }
+            } else if (member === "SILVER") {
+                diskon = 0.1;
+            } else if (member === "REGULER") {
+                diskon = 0.05;
+            } else {
+                diskon = 0;
+            }
+
+            let nominalDiskon = totalbelanja * diskon;
+            let menghitungdiskon = totalbelanja - nominalDiskon;
+
+            // Menentukan biaya admin berdasarkan metode pembayaran
+            switch (metodepembayaran) {
+                case "E-WALLET":
+                    admin = 1000;
+                    break;
+                case "TRANSFER":
+                    admin = 2500;
+                    break;
+                case "KREDIT":
+                    admin = 5000;
+                    break;
+                default:
+                    admin = 0;
+                    break;
+            }
+
+            let totalstrukpembayaran = menghitungdiskon + admin;
+
+            alert(
+                "========== Struk Belanja ==========\n" +
+                "Jenis Member           : " + member + "\n" +
+                "Total Awal Belanja     : Rp " + totalbelanja.toLocaleString("id-ID") + "\n" +
+                "Diskon (" + (diskon * 100) + "%)         : -Rp " + nominalDiskon.toLocaleString("id-ID") + "\n" +
+                "Biaya Admin            : +Rp " + admin.toLocaleString("id-ID") + "\n" +
+                "Total Pembayaran Akhir : Rp " + totalstrukpembayaran.toLocaleString("id-ID")
+            );
+        }
+
+        try {
+            shopee();
+        } catch (err) {
+            alert("Code error:\n" + err.name + " - " + err.message);
+        }
+    </script>
+</body>
+</html>

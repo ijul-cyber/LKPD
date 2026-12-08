@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Penambahan Waktu</title>
+</head>
+<body>
+
+    <h2>Program Penambahan 1 Detik</h2>
+
+    <button onclick="tambahWaktu()">
+        Masukkan Data Waktu
+    </button>
+
+    <h3 id="hasil"></h3>
+
+    <script>
+        function tambahWaktu() {
+
+            // Input menggunakan prompt
+            let waktu = prompt("Masukkan waktu (hh:mm:ss):");
+
+            if (waktu === null) {
+                return;
+            }
+
+            // Memisahkan jam, menit, dan detik
+            let data = waktu.split(":");
+
+            let jam = parseInt(data[0]);
+            let menit = parseInt(data[1]);
+            let detik = parseInt(data[2]);
+
+            // Validasi format waktu
+            if (
+                data.length !== 3 ||
+                isNaN(jam) || isNaN(menit) || isNaN(detik) ||
+                jam < 0 || jam > 23 ||
+                menit < 0 || menit > 59 ||
+                detik < 0 || detik > 59
+            ) {
+                alert("Format waktu tidak valid!");
+                return;
+            }
+
+            // Menambahkan 1 detik
+            detik = detik + 1;
+
+            if (detik == 60) {
+                detik = 0;
+                menit = menit + 1;
+            }
+
+            if (menit == 60) {
+                menit = 0;
+                jam = jam + 1;
+            }
+
+            if (jam == 24) {
+                jam = 0;
+            }
+
+            // Mengubah menjadi format hh:mm:ss
+            let hasil =
+                String(jam).padStart(2, "0") + ":" +
+                String(menit).padStart(2, "0") + ":" +
+                String(detik).padStart(2, "0");
+
+            document.getElementById("hasil").innerHTML =
+                "Waktu setelah ditambah 1 detik: " + hasil;
+        }
+
+        try {
+            tambahWaktu ();
+        } catch(err) {
+            alert("code error \n" + err.name + " " + err.message)
+        }
+    </script>
+
+</body>
+</html>

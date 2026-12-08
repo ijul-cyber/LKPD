@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let tahun = Number (prompt("Masukan Tahun")) 
+
+        if (tahun % 4 === 0){
+            console.log ("tahun kabisat")
+        } else {
+            console.log ("bukan")
+        }
+
+
+        function year () {
+        for (let i = 1600; i <= 2026; i++) {
+        if (i % 4 === 0){
+            console.log ("tahun kabisat ${i}")
+        } else {
+            console.log ("bukan ${i}")
+        }
+        console.log(i);
+        }
+    }
+
+    try {
+  year();
+} catch (err) {
+  alert("code error \n" + err.name + " " + err.message);
+}
+
+    </script>
+</body>
+</html></html>

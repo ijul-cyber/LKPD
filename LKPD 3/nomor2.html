@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let bilangan = Number (prompt ("masukan bilangan bulat"))
+
+        function hitung (a) {
+            let satuan = a % 10 //123456,7// yang di ambil adalah 7
+            let puluhan = Math.floor(a % 100 / 10) //12345,67// yang di ambil adalah 67 / 10 = 6,7 di bulatkan menjadi 6
+            let ratusan = Math.floor(a % 1000 / 100) //1234,567// yang di ambil adalah 567 / 100 = 5,67 di bulatkan menjadi 5
+
+            alert (`
+                satuan: ${satuan}
+                puluhan: ${puluhan} 
+                ratusan: ${ratusan} 
+                `)
+        }
+
+         try {
+            hitung ();
+        } catch(err) {
+            alert("code error \n" + err.name + " " + err.message)
+        }
+    </script>
+</body>
+</html>

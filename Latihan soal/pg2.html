@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>        
+
+        //nomor 3
+        function lampu () {
+        let angka = Number (prompt ("masukan angaka (1/0)"))
+
+        if (angka === "1") {
+            alert ("ON")
+        } else if (angka === "0") {
+            alert ("OFF")
+        } else {
+            alert ("ode tidak valid")
+        }
+    }
+
+    try {
+  lampu();
+} catch (err) {
+  alert("code error \n" + err.name + " " + err.message);
+}
+
+
+        //nomor 4
+        function toko() {
+            let total = 0;
+            for (let i = 1; i <= 3; i++) {
+                let barang = Number(prompt("Masukan harga:"));
+                total += barang;
+            }
+
+            let diskon = 0.1;
+            let setelahDiskon = total - (total * diskon);
+
+            if (total > 100000) {
+                alert("Selamat! Kamu mendapatkan diskon 10%\nHarga yang harus kamu bayar adalah: " + setelahDiskon);
+            } else {
+                alert("Maaf, kamu tidak dapat diskon\nHarga yang harus kamu bayar adalah: " + total);
+            }
+        }
+
+        try {
+  toko();
+} catch (err) {
+  alert("code error \n" + err.name + " " + err.message);
+}
+
+
+        //nomor 5
+        function gaji () {
+        let jamlembur = Number (prompt ( "Masukan jam lembur" ))
+        let gajilembur 
+
+        if (jamlembur < 6 ) {
+            alert ("Rp.100.000")
+        } else if (jamlembur == 6) {
+            alert ("Rp. 200.000")
+        } else if (jamlembur > 6 ) {
+            alert ("Rp. 300.000")
+        }else {
+            ("Kerjanya kelamaan boss")
+        }
+    } 
+
+    try {
+  gaji();
+} catch (err) {
+  alert("code error \n" + err.name + " " + err.message);
+}
+
+
+
+        //Nomor 6
+        function banjir () {
+        let tinggiAir = parseFloat(prompt("Masukkan tinggi air (dalam meter):"));
+let status = "";
+
+if (tinggiAir <= 500.0) {
+    status = "AMAN";
+} else if (tinggiAir >= 500.1 && tinggiAir <= 600.0) {
+    status = "WASPADA";
+} else if (tinggiAir >= 600.1 && tinggiAir <= 650.0) {
+    status = "SIAGA 2";
+} else if (tinggiAir > 650.0) {
+    status = "SIAGA 1";
+}
+
+alert(`Dengan tinggi air ${tinggiAir} m, status pintu air adalah: ${status}`);
+
+ return 1000000;
+        try {
+            alert (" sisa saldo rekening anda Rp." + dapatkansaldo());
+        } catch (err) {
+            alert ("ada yang salah! \n" + err.name  + " " + err.message);
+        } finally {
+            alert( "Terimakasih telah menjadi nasabah bank kami")
+        }
+        } 
+
+        try {
+  banjir();
+} catch (err) {
+  alert("code error \n" + err.name + " " + err.message);
+}
+
+         
+
+        
+    </script>
+</body>
+</html>

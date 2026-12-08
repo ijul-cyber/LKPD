@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fruit</title>
+</head>
+<body>
+    <script>
+        let nominal = Number(prompt("masukkan berat nya (Kg)"))
+
+function hargabuah(berat) {
+    let totalpergram = 500
+    let harga = berat * totalpergram * 10
+    let diskon = harga * 0.05
+    let setelahdiskon = harga - diskon
+    return { harga, diskon, setelahdiskon };
+}
+alert("harga buah: " + hargabuah(nominal).harga + "\n" +
+      "diskon: " + hargabuah(nominal).diskon + "\n" +
+      "setelah diskon: " + hargabuah(nominal).setelahdiskon);
+
+      try {
+            hargabuah ();
+        } catch(err) {
+            alert("code error \n" + err.name + " " + err.message)
+        }
+    </script>
+</body>
+</html>

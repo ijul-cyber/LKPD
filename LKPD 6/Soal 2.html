@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        
+        function bioskop () {
+        let tiketvip = Number ( prompt ("Berapa tiket vip yang terjual?"))
+        let tiketeksekutif = Number ( prompt ("Berapa tiket eksekutif yang terjual?"))
+        let tiketekonomi = Number ( prompt ("Berapa tiket ekonomi yang terjual?"))
+
+        let keuntunganvip = 0
+        if ( tiketvip >= 35 ) {
+            keuntunganvip  = 25
+        } else if  ( tiketvip >= 20 && tiketvip < 35 ) {
+            keuntunganvip = 15
+        } else if ( tiketvip < 20 ) { 
+            keuntunganvip = 5
+        }
+
+        let keuntunganeksekutif = 0
+        if ( tiketeksekutif >= 40 ) {
+            keuntunganeksekutif = 20
+        } else if ( tiketeksekutif >= 20 && tiketeksekutif < 40) {
+            keuntunganeksekutif = 10
+        } else if ( tiketeksekutif < 20 ) {
+            keuntunganeksekutif = 2
+        }
+
+        let keuntunganekonomi = 7
+
+        let totalvip = tiketvip * 120000 * keuntunganvip / 100
+        let totalkeksekutif =  tiketeksekutif * 60000 * keuntunganeksekutif / 100
+        let totalekonomi = tiketekonomi * 30000 * keuntunganekonomi / 100
+
+        let totaltiket = tiketvip + tiketeksekutif + tiketekonomi
+
+        alert (
+            "Keuntungan tiket vip : " + totalvip + "\n" +
+            "Keuntungan tiket eksektif : " + totalkeksekutif + "\n" +
+            "Keuntungan  tiket ekonomi : " + totalekonomi + "\n" +
+            "Total tiket yang  terjual : " + totaltiket + "\n"
+        )
+    } 
+
+    try {
+            bioskop ();
+        } catch(err) {
+            alert("code error \n" + err.name + " " + err.message)
+        }
+
+    </script>
+</body>
+</html>

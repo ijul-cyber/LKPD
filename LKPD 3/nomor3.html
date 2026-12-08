@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function fahrenheit () {
+            let  fahrenheit = parseFloat(prompt("Masukkan suhu dalam Fahrenheit:"));
+            let celsius = (fahrenheit - 32) * 5 / 9;
+            let suhu 
+            if (fahrenheit >= 300) {
+                suhu = "suhu panas";
+            } else if (fahrenheit <= 250) {
+                suhu = "suhu dingin";
+            } else {
+                suhu = "suhu normal";
+            }
+
+            alert (`hasil convert fahrenheit ke celcius
+            fahreinheit : ${fahrenheit}°F
+            celsius : ${celsius.toFixed(1)}°C
+            keterangan : ${suhu}
+            `);
+        } 
+        try {
+            fahrenheit();
+        } catch(err) {
+            alert("code error \n" + err.name + " " + err.message)
+        }
+
+    
+    </script>
+</body>
+</html>

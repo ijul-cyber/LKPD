@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+       
+     //versi 1
+    for (let i = 1; i <= 15; i++) {
+
+        let nama = prompt("Nama siswa:");
+        let mtk = Number(prompt("Nilai MTK:"));
+        let indo = Number(prompt("Nilai INDO:"));
+        let ing = Number(prompt("Nilai INGGRIS:"));
+        let dpk = Number(prompt("Nilai DPK:"));
+        let agama = Number(prompt("Nilai AGAMA:"));
+        let hadir = Number(prompt("Kehadiran (%):"));
+
+        let total = mtk + indo + ing + dpk + agama;
+
+        if (total >= 475 && hadir == 100) {
+            alert(nama + " Juara Kelas");
+        } else {
+            alert(nama + " Tidak Juara");
+        }
+    }
+
+    //versi 2
+    function cariJuaraKelas() {
+            let juara = "";
+            let nilaiTertinggi = 0;
+            let rataRataJuara = 0;
+
+            for (let i = 1; i <= 15; i++) {
+                let nama = prompt("Masukkan Nama Siswa ke-" + i + ":");
+                if (nama === null) return;
+
+                let mtk = Number(prompt("Nilai MTK (0-100) untuk " + nama + ":"));
+                let indo = Number(prompt("Nilai INDO (0-100) untuk " + nama + ":"));
+                let ing = Number(prompt("Nilai INGG (0-100) untuk " + nama + ":"));
+                let dpk = Number(prompt("Nilai DPK (0-100) untuk " + nama + ":"));
+                let agama = Number(prompt("Nilai Agama (0-100) untuk " + nama + ":"));
+                let hadir = Number(prompt("Kehadiran (%) untuk " + nama + ":"));
+
+                let total = mtk + indo + ing + dpk + agama;
+                let rataRata = total / 5;
+
+                if (total >= 475 && hadir === 100) {
+                    if (total > nilaiTertinggi) {
+                        nilaiTertinggi = total;
+                        rataRataJuara = rataRata;
+                        juara = nama;
+                    }
+                }
+            }
+
+            if (juara !== "") {
+                alert("JUARA KELAS ADALAH:\n" +
+                      "Nama       : " + juara + "\n" +
+                      "Total Nilai: " + nilaiTertinggi + " (dari 500)\n" +
+                      "Rata-rata  : " + rataRataJuara + "\n" +
+                      "Kehadiran  : 100%");
+            } else {
+                alert("Tidak ada siswa yang memenuhi syarat juara kelas.\n(Syarat: Total nilai minimal 475 dan Kehadiran 100%)");
+            }
+        }
+
+        try {
+            cariJuaraKelas ();
+        } catch(err) {
+            alert("code error \n" + err.name + " " + err.message)
+        }
+    </script>
+</body>
+</html>

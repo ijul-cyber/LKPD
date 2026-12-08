@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>booklet 2</title>
+</head>
+<body>
+    <script>
+        function prosesPeminjamanLaptop() {
+            let jam = Number (prompt ("Masukan jam peminjaman"))
+            let menit = Number (prompt ("Masukan menit peminjaman"))
+            let nama = prompt ("masukan nama peminjam")
+            let nis = prompt ("Masukan nis anda")
+            let rombel = prompt ("Masukan rombel anda")
+            let jenislaptop = prompt ("Masukan jenis laptop yang anda pinjam")
+            let jaminan = prompt ("Berikan jaminan (BKP / Kartu pelajar)").toLocaleLowerCase ()
+            
+            let hasil
+            let alasan
+
+            if (jam >= 8  && jam <15 && (menit >=1 && menit <=59)) {
+                if (nama && nis && rombel && jenislaptop) {
+                    if (jaminan == "bkp" && jaminan == "kartu pelajar") {
+
+                    } else {
+                        hasil = "Proses di tolak"
+                        alasan = "Peminjam tidak memerikan jaminan"
+                    }
+                } else {
+                    hasil = "Proses di tolak"
+                    alasan = "Data tidak lengkap"
+                }
+            } else {
+                hasil = "Proses di tolak"
+                alasan = "Tidak bisa meminjam di luar jam peminjaman"
+            }
+
+            alert ( "=====STRUK PEMINJAMAN LAPTOP=====" + "\n" +
+                "Nama : " + nama + "\n" +
+                "NIS : " + nis + "\n" + 
+                "Rombel : " + rombel + "\n" +
+                "Jenis laptop yang di pinjam : " + jenislaptop + "\n" +
+                "Waktu peminjaman : " + jam + ":" + menit + "\n" +
+                "Jaminan : " + jaminan + "\n" +
+
+                "=====Peminjaman Di Terima=====" + "\n"
+            )
+        }
+
+        prosesPeminjamanLaptop()
+    </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Pegawai</title>
+</head>
+<body>
+
+    <h2>Program Data Pegawai</h2>
+
+    <script>
+        // Fungsi untuk mengolah dan menampilkan data pegawai berdasarkan kode
+        function dataPegawai(kode) {
+            // Validasi jika input dibatalkan atau panjang tidak 11 digit
+            if (!kode || kode.length !== 11) {
+                document.write("<p style='color:red;'>Kode pegawai harus terdiri dari 11 digit!</p>");
+                return;
+            }
+
+            // Mengambil potongan data menggunakan substring
+            let golongan = kode.substring(0, 1);
+            let tanggal = kode.substring(1, 3);
+            let bulan = kode.substring(3, 5);
+            let tahun = kode.substring(5, 9);
+            let nomorUrut = kode.substring(9, 11);
+
+            // Menentukan nama bulan menggunakan switch case
+            let bulanLahir;
+            switch (bulan) {
+                case "01": bulanLahir = "JANUARI"; break;
+                case "02": bulanLahir = "FEBRUARI"; break;
+                case "03": bulanLahir = "MARET"; break;
+                case "04": bulanLahir = "APRIL"; break;
+                case "05": bulanLahir = "MEI"; break;
+                case "06": bulanLahir = "JUNI"; break;
+                case "07": bulanLahir = "JULI"; break;
+                case "08": bulanLahir = "AGUSTUS"; break;
+                case "09": bulanLahir = "SEPTEMBER"; break;
+                case "10": bulanLahir = "OKTOBER"; break;
+                case "11": bulanLahir = "NOVEMBER"; break;
+                case "12": bulanLahir = "DESEMBER"; break;
+                default: bulanLahir = "Bulan tidak valid";
+            }
+
+            // Menampilkan hasil
+            document.write("<h3>Data Pegawai</h3>");
+            document.write("Nomor Golongan : " + golongan + "<br>");
+            document.write("Tanggal Lahir : " + tanggal + " " + bulanLahir + " " + tahun + "<br>");
+            document.write("Nomor Urut : " + nomorUrut);
+        }
+
+        // Input kode pegawai dari pengguna
+        let kode = prompt("Masukkan kode pegawai (11 digit):");
+
+        // Memanggil function dataPegawai
+        dataPegawai(kode);
+
+        try {
+            dataPegawai ();
+        } catch(err) {
+            alert("code error \n" + err.name + " " + err.message)
+        }
+    </script>
+
+</body>
+</html>

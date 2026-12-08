@@ -1,0 +1,77 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // //soal  1 gaji karyawan
+        // function cair () {
+        // let nama = prompt ("masukan nama") //input
+        // let gajipokok = Number(prompt ("masukan gaji pokok")) //input
+        // let tunjangan = gajipokok * 0.2 //proses
+        // let pajak = gajipokok * 0.15 //proses
+        // let gajibersih = (gajipokok - pajak) + tunjangan //proses
+
+        // alert ("==========gaji karyawan==========" + "\n" +  
+        //     "nama karyawan : " + nama + "\n" +
+        //     "gaji pokok karyawan : " + gajipokok + "\n" +
+        //     "tunjangan karyawan : " + tunjangan + "\n" + 
+        //     "pajak karyawan : " + pajak + "\n" +
+        //     "gaji bersih  karyawan : " + gajibersih + "\n"
+        //     )
+            
+        // } 
+
+        //  try {
+        //     cair ();
+        // } catch(err) {
+        //     alert("code error \n" + err.name + " " + err.message)
+        // }
+
+        
+
+        // //soal 2
+        // function waktu () {
+        // let jam = Number ( prompt ("masukan jam"))
+        // let menit =  Number ( prompt ("masukan menit"))
+        // let detik = Number ( prompt ("masukan detik"))
+        // let totaldetik = (jam * 3600 + menit) * (60 + detik)
+
+        // alert (`total detik adalah: ${totaldetik}`)
+        // } 
+
+        //  try {
+        //     waktu ();
+        // } catch(err) {
+        //     alert("code error \n" + err.name + " " + err.message)
+        // }
+
+
+        // soal 3
+        function time () {
+        let jumlahdetik = Number ( prompt ("masukan total"))
+        let jam = Math.floor (jumlahdetik / 3600) //1,...//
+        let sisadetikjam = jumlahdetik % 3600 //1800//
+        let menit = Math.floor (sisadetikjam / 60 ) //30//
+        let sisadetikmenit = sisadetikjam % 60 //40//
+        
+        alert ("==========hitung konversi===========" + "\n" + 
+                " Jam : " + jam + "\n" +
+                " menit : " + menit + "\n" +
+                " detik : " + sisadetikmenit + "\n"
+        )
+        }
+
+         try {
+            time ();
+        } catch(err) {
+            alert("code error \n" + err.name + " " + err.message)
+        }
+
+
+    </script>
+</body>
+</html>

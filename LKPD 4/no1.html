@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let nilaimtk = Number(prompt("masukkan nilai matematika"))
+        let nilaipabp = Number(prompt("masukkan nilai pabp"))
+        let nilaidpk = Number(prompt("masukkan nilai dpk"))
+        let ratarata = (nilaimtk + nilaipabp + nilaidpk) / 3
+
+        function nilai (ratarata) {
+            if (ratarata >= 80 && ratarata <=100) {
+                alert ("A")
+            } else if (ratarata >= 75 && ratarata <=79) {
+                alert ("B")
+            } else if (ratarata >= 65 && ratarata <=74) {
+                alert ("C")
+            } else if (ratarata >= 45 && ratarata <=64) {
+                alert ("D")
+            } else if (ratarata >=0 && ratarata< 44) {
+                alert ("E")
+            } else {
+                return "K"
+            }
+
+        }
+        nilai(ratarata)
+
+        try {
+            nilai ();
+        } catch(err) {
+            alert("code error \n" + err.name + " " + err.message)
+        }
+    </script>
+</body>
+</html>
